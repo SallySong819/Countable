@@ -1,8 +1,8 @@
 // 앱 파일을 휴대폰에 저장해 두고 인터넷 없이도 열리게 한다.
 // 저장된 파일로 바로 열고, 인터넷이 있으면 새 파일을 받아 다음에 열 때 적용한다.
-const CACHE='countable-v1';
+const CACHE='countable-v2';
 const FONT='PretendardVariable.woff2';
-const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png',FONT];
+const FILES=['./','manifest.webmanifest','icon.png',FONT];
 
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())
